@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121518">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121518'/%3E%3Cpath d='M12 12h40v40H12z' fill='%23f2b81c'/%3E%3Cpath d='M22 20v24h20v-8H30v-8h12v-8z' fill='%23121518'/%3E%3C/svg%3E">
+  <title>Быстро Строй — монолитные работы</title>
+  <meta name="description" content="Монолитные работы от котлована до кровли: фундаменты, стены, колонны, перекрытия и другие бетонные конструкции.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #121518;
+      --panel: #1b1f24;
+      --panel-2: #20252a;
+      --text: #e9ebec;
+      --muted: #adb3b7;
+      --accent: #f2b81c;
+      --line: #343a40;
+      --header-h: 76px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: "Golos Text", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+    .header {
+      position: fixed;
+      z-index: 50;
+      inset: 0 0 auto;
+      height: var(--header-h);
+      background: rgba(18, 21, 24, .96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: "Sofia Sans Condensed", sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -.3px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: var(--bg);
+      clip-path: polygon(0 0, 100% 0, 100% 72%, 72% 72%, 72% 100%, 0 100%);
+      font-size: 20px;
+    }
+    .nav { display: flex; align-items: center; gap: 30px; }
+    .nav a {
+      color: #d7dade;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav a:hover { color: var(--accent); }
+    .header-phone {
+      color: var(--accent);
+      font-family: "Sofia Sans Condensed", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      padding: 10px;
+      cursor: pointer;
+    }
+    .menu-toggle span {
+      display: block;
+      height: 2px;
+      margin: 5px 0;
+      background: currentColor;
+    }
+
+    .hero {
+      min-height: 680px;
+      padding: calc(var(--header-h) + 70px) 0 70px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      right: -170px;
+      top: 100px;
+      border: 1px solid rgba(242, 184, 28, .08);
+      transform: rotate(45deg);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      align-items: center;
+      gap: 42px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 38px;
+      height: 3px;
+      background: var(--accent);
+    }
+    h1, h2, h3 {
+      font-family: "Sofia Sans Condensed", sans-serif;
+      text-transform: uppercase;
+      margin: 0;
+      line-height: .95;
+    }
+    h1 {
+      max-width: 660px;
+      margin: 22px 0 24px;
+      font-size: clamp(52px, 6vw, 82px);
+      letter-spacing: -1.8px;
+    }
+    .hero-copy {
+      max-width: 570px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+    .btn {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 22px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #151719;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .btn:hover { background: #ffd052; border-color: #ffd052; }
+    .btn-outline { background: transparent; color: var(--text); border-color: #596068; }
+    .btn-outline:hover { background: var(--panel); border-color: var(--text); }
+    .drawing {
+      position: relative;
+      min-width: 0;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
+        var(--panel);
+      background-size: 28px 28px;
+    }
+    .drawing::after {
+      content: "МОНОЛИТНЫЙ КАРКАС";
+      position: absolute;
+      right: 18px;
+      bottom: 14px;
+      color: #778087;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+    }
+    .drawing svg { width: 100%; height: auto; display: block; }
+
+    section { padding: 88px 0; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 36px;
+    }
+    .section-kicker {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h2 { font-size: clamp(38px, 5vw, 60px); letter-spacing: -.8px; }
+    .section-note { max-width: 390px; color: var(--muted); font-size: 14px; }
+
+    .services { background: #15191c; }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    .service-card {
+      min-height: 210px;
+      padding: 28px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--panel);
+      position: relative;
+    }
+    .service-card::after {
+      content: "";
+      position: absolute;
+      left: 28px;
+      bottom: 0;
+      width: 42px;
+      height: 3px;
+      background: var(--accent);
+      opacity: 0;
+      transition: .2s;
+    }
+    .service-card:hover::after { opacity: 1; }
+    .service-num {
+      color: #747d84;
+      font-family: "Sofia Sans Condensed", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .service-card h3 {
+      margin-top: 46px;
+      font-size: 28px;
+      line-height: 1.05;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .related-card {
+      min-height: 96px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      background: var(--panel);
+      border-left: 3px solid #4a5055;
+    }
+    .related-card:hover { border-left-color: var(--accent); }
+    .related-card span:first-child {
+      flex: 0 0 34px;
+      color: var(--accent);
+      font-family: "Sofia Sans Condensed", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .related-card strong { font-size: 15px; }
+
+    .steps { background: var(--panel); }
+    .steps-line {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      position: relative;
+    }
+    .steps-line::before {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 26px;
+      height: 1px;
+      background: var(--line);
+    }
+    .step { position: relative; padding-right: 24px; }
+    .step-num {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: "Sofia Sans Condensed", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .step h3 { margin: 20px 0 8px; font-size: 24px; }
+    .step p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .concrete-layout {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 540px; }
+    th, td {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    th {
+      background: var(--panel);
+      color: var(--accent);
+      font-family: "Sofia Sans Condensed", sans-serif;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    td { background: #171b1e; font-size: 14px; }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { color: var(--text); font-weight: 700; }
+
+    .calculator {
+      background: var(--accent);
+      color: #17191b;
+      padding: 28px;
+    }
+    .calculator h3 {
+      font-size: 32px;
+      margin-bottom: 22px;
+      line-height: 1;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .field input {
+      width: 100%;
+      height: 50px;
+      border: 1px solid rgba(18,21,24,.35);
+      border-radius: 0;
+      background: rgba(255,255,255,.72);
+      color: #17191b;
+      padding: 0 14px;
+      outline: none;
+    }
+    .field input:focus { border-color: #17191b; background: #fff; }
+    .result {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(18,21,24,.25);
+    }
+    .result-label { font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    .result-value {
+      display: block;
+      margin-top: 2px;
+      font-family: "Sofia Sans Condensed", sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .result-note { display: block; margin-top: 5px; font-size: 12px; opacity: .75; }
+
+    .footer {
+      background: var(--accent);
+      color: #17191b;
+      padding: 62px 0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .footer-label {
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .footer-phone {
+      display: block;
+      font-family: "Sofia Sans Condensed", sans-serif;
+      font-size: clamp(46px, 7vw, 78px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+    .footer-actions { display: flex; gap: 10px; flex-shrink: 0; }
+    .footer .btn { border-color: #17191b; background: #17191b; color: var(--accent); }
+    .footer .btn-outline { background: transparent; color: #17191b; }
+    .footer .btn-outline:hover { background: rgba(255,255,255,.25); }
+
+    @media (max-width: 980px) {
+      :root { --header-h: 68px; }
+      .container { width: min(100% - 32px, 1180px); }
+      .header-phone { display: none; }
+      .menu-toggle { display: block; }
+      .nav {
+        position: absolute;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
+        padding: 8px 16px 16px;
+      }
+      .nav.open { display: flex; }
+      .nav a { padding: 12px 8px; border-bottom: 1px solid var(--line); }
+      .hero { padding-top: calc(var(--header-h) + 48px); min-height: auto; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .drawing { max-width: 680px; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+      .concrete-layout { grid-template-columns: 1fr; }
+      .calculator { max-width: none; }
+      .footer-inner { align-items: flex-end; }
+    }
+
+    @media (max-width: 680px) {
+      .container { width: calc(100% - 28px); }
+      .brand { font-size: 21px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .hero { padding: calc(var(--header-h) + 36px) 0 48px; }
+      h1 { font-size: 48px; margin-top: 18px; }
+      .hero-copy { font-size: 16px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      section { padding: 64px 0; }
+      .section-head { align-items: start; flex-direction: column; margin-bottom: 28px; }
+      h2 { font-size: 42px; }
+      .section-note { max-width: none; }
+      .service-grid, .related-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 175px; }
+      .service-card h3 { margin-top: 36px; }
+      .steps-line { grid-template-columns: 1fr; gap: 24px; }
+      .steps-line::before { left: 26px; right: auto; top: 26px; bottom: 26px; width: 1px; height: auto; }
+      .step { display: grid; grid-template-columns: 52px 1fr; column-gap: 16px; align-items: start; padding: 0; }
+      .step-num { grid-row: 1 / 3; }
+      .step h3 { margin: 4px 0 4px; }
+      .step p { grid-column: 2; }
+      .footer { padding: 48px 0; }
+      .footer-inner { display: block; }
+      .footer-phone { font-size: 48px; }
+      .footer-actions { display: grid; grid-template-columns: 1fr 1fr; margin-top: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Быстро Строй — на главную">
+        <span class="brand-mark">Б</span>
+        Быстро Строй
+      </a>
+      <nav class="nav" id="mainNav" aria-label="Основное меню">
+        <a href="#services">Услуги</a>
+        <a href="#stages">Этапы</a>
+        <a href="#concrete">Бетон</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="header-phone" href="tel:+79958865868">+7 995 886-58-68</a>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-controls="mainNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Монолитное строительство</div>
+          <h1>Монолитные работы от котлована до кровли</h1>
+          <p class="hero-copy">Комплексное устройство бетонных конструкций: фундаменты, несущие стены, колонны и перекрытия под ключ.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contacts">Заказать расчёт</a>
+            <a class="btn btn-outline" href="#services">Смотреть услуги</a>
+          </div>
+        </div>
+
+        <div class="drawing" aria-label="Схема монолитного каркаса">
+          <svg viewBox="0 0 620 470" role="img" aria-label="Чертёж монолитного каркаса с осями и высотными отметками">
+            <g fill="none" stroke="#b9bec1" stroke-width="2">
+              <path d="M92 388H548M92 388V92M92 388L150 338H470L548 388M150 338V172H470V338"/>
+              <path d="M150 338H470M150 258H470M150 172H470" opacity=".65"/>
+              <path d="M150 172L208 132H430L470 172M208 132V338M320 132V338M430 132V338" opacity=".7"/>
+              <path d="M208 132L150 172M320 132L250 172M430 132L470 172" opacity=".35"/>
+            </g>
+            <g fill="#121518" stroke="#f2b81c" stroke-width="3">
+              <rect x="200" y="278" width="28" height="60"/><rect x="312" y="278" width="28" height="60"/>
+              <rect x="424" y="278" width="28" height="60"/><rect x="200" y="192" width="28" height="66"/>
+              <rect x="312" y="192" width="28" height="66"/><rect x="424" y="192" width="28" height="66"/>
+              <rect x="143" y="330" width="334" height="10"/><rect x="143" y="246" width="334" height="12"/>
+              <rect x="143" y="164" width="334" height="12"/>
+            </g>
+            <g stroke="#f2b81c" stroke-width="1" fill="none">
+              <path d="M75 388V106M68 388H82M68 338H82M68 258H82M68 172H82M68 106H82"/>
+              <path d="M150 420V402M320 420V402M470 420V402M150 408H470"/>
+              <circle cx="150" cy="408" r="3" fill="#f2b81c"/><circle cx="320" cy="408" r="3" fill="#f2b81c"/><circle cx="470" cy="408" r="3" fill="#f2b81c"/>
+            </g>
+            <g fill="#f2b81c" font-family="Golos Text, sans-serif" font-size="12">
+              <text x="48" y="392">-0,150</text><text x="55" y="342">±0,000</text>
+              <text x="55" y="262">+3,000</text><text x="55" y="176">+6,000</text><text x="55" y="110">+9,000</text>
+              <text x="146" y="438">Ось 1</text><text x="316" y="438">Ось 2</text><text x="466" y="438">Ось 3</text>
+            </g>
+            <g fill="#778087" font-family="Golos Text, sans-serif" font-size="10">
+              <text x="92" y="94">ОТМЕТКИ ПО ВЕРТИКАЛИ</text>
+              <text x="388" y="450">РАЗМЕРЫ ПО ОСЯМ</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">01 / Основные работы</div>
+            <h2>Монолитные конструкции</h2>
+          </div>
+          <p class="section-note">Полный цикл устройства несущих и ограждающих бетонных конструкций.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><span class="service-num">01</span><h3>Фундаменты</h3></article>
+          <article class="service-card"><span class="service-num">02</span><h3>Стены и колонны</h3></article>
+          <article class="service-card"><span class="service-num">03</span><h3>Перекрытия</h3></article>
+          <article class="service-card"><span class="service-num">04</span><h3>Лестницы</h3></article>
+          <article class="service-card"><span class="service-num">05</span><h3>Опалубка и арматура</h3></article>
+          <article class="service-card"><span class="service-num">06</span><h3>Подпорные стены и чаши</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">02 / Дополнительно</div>
+            <h2>Смежные услуги</h2>
+          </div>
+        </div>
+        <div class="related-grid">
+          <div class="related-card"><span>01</span><strong>Земляные работы</strong></div>
+          <div class="related-card"><span>02</span><strong>Гидроизоляция и утепление</strong></div>
+          <div class="related-card"><span>03</span><strong>Кладочные работы</strong></div>
+          <div class="related-card"><span>04</span><strong>Стяжка и бетонные полы</strong></div>
+          <div class="related-card"><span>05</span><strong>Алмазная резка и бурение</strong></div>
+          <div class="related-card"><span>06</span><strong>Демонтаж</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps" id="stages">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">03 / Как работаем</div>
+            <h2>Этапы работы</h2>
+          </div>
+        </div>
+        <div class="steps-line">
+          <article class="step"><div class="step-num">01</div><h3>Заявка</h3><p>Свяжитесь удобным способом</p></article>
+          <article class="step"><div class="step-num">02</div><h3>Выезд</h3><p>Осмотр объекта и задачи</p></article>
+          <article class="step"><div class="step-num">03</div><h3>Смета и договор</h3><p>Фиксируем объём работ</p></article>
+          <article class="step"><div class="step-num">04</div><h3>Работы</h3><p>Выполняем по согласованному плану</p></article>
+          <article class="step"><div class="step-num">05</div><h3>Сдача</h3><p>Передача готового результата</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="concrete">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">04 / Материалы</div>
+            <h2>Классы бетона</h2>
+          </div>
+        </div>
+        <div class="concrete-layout">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Класс бетона</th><th>Применение</th></tr></thead>
+              <tbody>
+                <tr><td>B7,5</td><td>Подбетонка, подготовка оснований</td></tr>
+                <tr><td>B12,5</td><td>Стяжки, бетонные полы</td></tr>
+                <tr><td>B15</td><td>Фундаменты мелкого заложения, отмостки</td></tr>
+                <tr><td>B20</td><td>Ленточные фундаменты, стеновые конструкции</td></tr>
+                <tr><td>B22,5</td><td>Плиты, перекрытия, монолитные конструкции</td></tr>
+                <tr><td>B25</td><td>Колонны, балки, несущие элементы</td></tr>
+                <tr><td>B30</td><td>Нагрузочные конструкции повышенного класса</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="calculator">
+            <h3>Калькулятор бетона</h3>
+            <div class="field">
+              <label for="length">Длина, м</label>
+              <input id="length" type="number" min="0" step="0.01" placeholder="0,00">
+            </div>
+            <div class="field">
+              <label for="width">Ширина, м</label>
+              <input id="width" type="number" min="0" step="0.01" placeholder="0,00">
+            </div>
+            <div class="field">
+              <label for="thickness">Толщина, см</label>
+              <input id="thickness" type="number" min="0" step="1" placeholder="0">
+            </div>
+            <div class="result">
+              <span class="result-label">Объём с запасом 5%</span>
+              <strong class="result-value"><span id="volume">0,00</span> м³</strong>
+              <span class="result-note">Расчёт ориентировочный</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-label">Связаться с нами</div>
+        <a class="footer-phone" href="tel:+79958865868">+7 995 886-58-68</a>
+      </div>
+      <div class="footer-actions">
+        <a class="btn" href="tel:+79958865868">Позвонить</a>
+        <button class="btn btn-outline" id="copyPhone" type="button">Скопировать номер</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const nav = document.querySelector(".nav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
+    });
+
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const lengthInput = document.getElementById("length");
+    const widthInput = document.getElementById("width");
+    const thicknessInput = document.getElementById("thickness");
+    const volumeOutput = document.getElementById("volume");
+
+    function calculateVolume() {
+      const length = parseFloat(lengthInput.value.replace(",", "."));
+      const width = parseFloat(widthInput.value.replace(",", "."));
+      const thickness = parseFloat(thicknessInput.value.replace(",", "."));
+      if (length > 0 && width > 0 && thickness > 0) {
+        const volume = length * width * (thickness / 100) * 1.05;
+        volumeOutput.textContent = volume.toLocaleString("ru-RU", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      } else {
+        volumeOutput.textContent = "0,00";
+      }
+    }
+
+    [lengthInput, widthInput, thicknessInput].forEach(input => {
+      input.addEventListener("input", calculateVolume);
+    });
+
+    const copyButton = document.getElementById("copyPhone");
+    copyButton.addEventListener("click", async () => {
+      const phone = "+79958865868";
+      try {
+        await navigator.clipboard.writeText(phone);
+        copyButton.textContent = "Номер скопирован";
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = phone;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+        copyButton.textContent = "Номер скопирован";
+      }
+      setTimeout(() => { copyButton.textContent = "Скопировать номер"; }, 1800);
+    });
+  </script>
+</body>
+</html>
